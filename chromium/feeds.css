@@ -1,0 +1,11 @@
+:root[data-liberate-feed="reddit"] :is(shreddit-feed, #siteTable),
+:root[data-liberate-feed="linkedin"] main[data-testid="mainFeed"],
+:root[data-liberate-feed="linkedin"] main :is(
+  [data-testid="mainFeed"],
+  [componentkey^="container-update-list_mainFeed"],
+  [componentkey^="container-update-list_NetworkFeedListCollection"],
+  .scaffold-finite-scroll,
+  [role="feed"]
+) {
+  display: none !important;
+}

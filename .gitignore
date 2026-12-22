@@ -1,0 +1,17 @@
+# Local development settings and credentials
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*.jks
+*.keystore
+*.crx
+*.apk
+*.aab
+*.log
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+/chromium/_metadata/

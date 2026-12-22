@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Liberate</string>
+    <string name="service_description">Filtert Feeds und Kurzvideos in YouTube, Instagram, Reddit, LinkedIn und TikTok.</string>
+    <string name="toast_closed">Liberate hat %1$s geschlossen.</string>
+    <string name="toast_paused">Liberate pausiert in %1$s für 30 Sekunden.</string>
+</resources>

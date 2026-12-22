@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Liberate",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/liberate-16.png",
+    "32": "icons/liberate-32.png",
+    "48": "icons/liberate-48.png",
+    "128": "icons/liberate-128.png"
+  },
+  "action": {
+    "default_title": "Liberate",
+    "default_icon": {
+      "16": "icons/liberate-16.png",
+      "32": "icons/liberate-32.png",
+      "48": "icons/liberate-48.png"
+    }
+  },
+  "description": "Blendet Feeds auf Reddit, LinkedIn und Instagram aus und blockiert YouTube Shorts in Chrome, Edge und Brave.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://www.instagram.com/*", "https://instagram.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "shorts", "enabled": true, "path": "shorts.json" },
+      { "id": "instagram", "enabled": true, "path": "instagram-routes.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.reddit.com/*", "https://reddit.com/*", "https://old.reddit.com/*",
+        "https://www.linkedin.com/*", "https://linkedin.com/*"
+      ],
+      "css": ["feeds.css"],
+      "js": ["feed-routes.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "css": ["instagram.css"],
+      "js": ["instagram.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "exclude_matches": ["*://*.youtube.com/embed/*"],
+      "css": ["shorts.css"],
+      "js": ["shorts-navigation.js", "shorts-watch.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.youtube.com/embed/*", "*://*.youtube-nocookie.com/embed/*"],
+      "js": ["shorts-embed.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}

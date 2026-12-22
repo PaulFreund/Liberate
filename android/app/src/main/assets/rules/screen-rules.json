@@ -1,0 +1,181 @@
+{
+  "schema": 6,
+  "rulesVersion": "liberate-1.0.0",
+  "date": "2026-12-22",
+  "apps": [
+    {
+      "id": "youtube",
+      "package": "com.google.android.youtube",
+      "name": "YouTube",
+      "feedName": "YouTube Shorts",
+      "surfaces": [
+        {
+          "id": "shorts",
+          "match": {
+            "any": [
+              {
+                "node": {
+                  "id": "reel_watch_player",
+                  "minHeight": 0.6
+                }
+              },
+              {
+                "node": {
+                  "id": "reel_player_page_container",
+                  "minHeight": 0.6
+                }
+              }
+            ]
+          },
+          "exclude": [],
+          "otherTab": {
+            "parentId": "pivot_bar",
+            "child": "firstClickable"
+          },
+          "confirmOnArrival": true
+        }
+      ],
+      "verifiedOn": [
+        {
+          "device": "Pixel, Android 17",
+          "android": "17",
+          "appVersionName": "not recorded",
+          "appVersionCode": 0,
+          "date": "2026-10-29",
+          "how": "StopScroll 0.0.5 upstream player-node observation (uiautomator)"
+        },
+        {
+          "device": "Pixel, Android 17",
+          "android": "17",
+          "appVersionName": "21.47.483",
+          "appVersionCode": 1561317016,
+          "date": "2026-12-07",
+          "how": "StopScroll 0.0.5 upstream player-node observation on device"
+        }
+      ]
+    },
+    {
+      "id": "instagram",
+      "package": "com.instagram.android",
+      "name": "Instagram",
+      "feedName": "Instagram Reels",
+      "surfaces": [
+        {
+          "id": "reels",
+          "match": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "node": {
+                      "id": "clips_viewer_view_pager",
+                      "minHeight": 0.6
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "clips_tab",
+                      "selected": true
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "fromInstagramSearch": true
+                  },
+                  {
+                    "node": {
+                      "id": "clips_viewer_view_pager",
+                      "minHeight": 0.8,
+                      "minWidth": 0.9
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "exclude": [
+            {
+              "node": {
+                "id": "reel_viewer_root"
+              }
+            },
+            {
+              "node": {
+                "id": "direct_inbox_action_bar"
+              }
+            },
+            {
+              "node": {
+                "id": "inbox_refreshable_thread_list_recyclerview"
+              }
+            },
+            {
+              "node": {
+                "id": "message_thread_container"
+              }
+            },
+            {
+              "node": {
+                "id": "row_thread_composer_container"
+              }
+            },
+            {
+              "node": {
+                "id": "story_viewer_container"
+              }
+            }
+          ],
+          "otherTab": {
+            "parentId": "tab_bar",
+            "child": "firstClickable"
+          }
+        }
+      ],
+      "verifiedOn": [
+        {
+          "device": "Pixel, Android 17",
+          "android": "17",
+          "appVersionName": "453.0.0.57.79",
+          "appVersionCode": 385914557,
+          "date": "2026-10-30",
+          "how": "StopScroll 0.0.5 upstream player-node observation (uiautomator)"
+        },
+        {
+          "device": "Pixel, Android 17",
+          "android": "17",
+          "appVersionName": "457.0.0.55.73",
+          "appVersionCode": 386314341,
+          "date": "2026-12-07",
+          "how": "StopScroll 0.0.5 upstream player-node observation on device"
+        }
+      ]
+    },
+    {
+      "id": "reddit",
+      "package": "com.reddit.frontpage",
+      "name": "Reddit",
+      "feedName": "Reddit-Feeds",
+      "surfaces": [],
+      "verifiedOn": []
+    },
+    {
+      "id": "linkedin",
+      "package": "com.linkedin.android",
+      "name": "LinkedIn",
+      "feedName": "LinkedIn-Feed",
+      "surfaces": [],
+      "verifiedOn": []
+    },
+    {
+      "id": "tiktok",
+      "package": "com.zhiliaoapp.musically",
+      "name": "TikTok",
+      "feedName": "TikTok-Startfeed überspringen",
+      "surfaces": [],
+      "verifiedOn": []
+    }
+  ]
+}

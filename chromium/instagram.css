@@ -1,0 +1,27 @@
+a:is(
+  nav a,
+  [role="navigation"] a,
+  [aria-label="Reels" i],
+  :has(svg[aria-label="Reels" i])
+):is(
+  [href="/reels"],
+  [href="/reels/"],
+  [href^="/reels?"],
+  [href^="/reels/?"],
+  [href^="/reels#"],
+  [href^="/reels/#"],
+  [href="https://www.instagram.com/reels"],
+  [href="https://www.instagram.com/reels/"],
+  [href^="https://www.instagram.com/reels?"],
+  [href^="https://www.instagram.com/reels/?"],
+  [href^="https://www.instagram.com/reels#"],
+  [href^="https://www.instagram.com/reels/#"],
+  [href="https://instagram.com/reels"],
+  [href="https://instagram.com/reels/"],
+  [href^="https://instagram.com/reels?"],
+  [href^="https://instagram.com/reels/?"],
+  [href^="https://instagram.com/reels#"],
+  [href^="https://instagram.com/reels/#"]
+):not(:has(img, picture, video, canvas)) {
+  display: none !important;
+}
